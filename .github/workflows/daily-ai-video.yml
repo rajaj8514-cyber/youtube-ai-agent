@@ -1,0 +1,36 @@
+# Roz subah 9 baje (Pakistan time) khud video banegi.
+# GitHub ka time UTC hota hai: 9:00 PKT = 04:00 UTC.
+name: Daily AI Video
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  make-video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Libraries lagao
+        run: pip install Pillow moviepy edge-tts
+      - name: Aaj ki AI khabar ki video banao (Urdu awaz ke sath)
+        run: python main.py --daily --voice male
+      - name: Video download ke liye rakho
+        uses: actions/upload-artifact@v4
+        with:
+          name: aaj-ki-ai-video
+          path: output/
+          retention-days: 7
+      - name: Use hui khabar yaad rakho
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add used_news.json || true
+          git diff --cached --quiet || (git commit -m "Used news update [skip ci]" && git push)
