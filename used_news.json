@@ -38,5 +38,10 @@
     "title": "60 of our biggest announcements in 2026",
     "link": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
     "date": "2026-12-30"
+  },
+  {
+    "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+    "link": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+    "date": "2026-12-31"
   }
 ]
